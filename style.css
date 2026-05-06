@@ -1,0 +1,286 @@
+:root {
+    --primary-red: #ff0000;
+    --neon-blue: #00f2ff;
+    --dark-bg: #050505;
+    --panel-bg: rgba(10, 10, 10, 0.8);
+    --glass-border: rgba(0, 242, 255, 0.2);
+    --text-main: #ffffff;
+    --text-muted: #888;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --font-sans: 'Inter', sans-serif;
+    --glow-red: 0 0 15px rgba(255, 0, 0, 0.5);
+    --glow-blue: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; /* We'll create a custom tech cursor */
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 50% 50%, rgba(20, 20, 20, 1) 0%, rgba(5, 5, 5, 1) 100%),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 100% 100%, 50px 50px, 50px 50px;
+}
+
+/* Custom Cursor */
+#custom-cursor {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--neon-blue);
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+}
+
+#custom-cursor::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--primary-red);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+header {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(0deg, var(--dark-bg) 0%, transparent 100%);
+    z-index: 1;
+}
+
+.scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 2;
+    background: linear-gradient(0deg, rgba(0, 242, 255, 0.1), transparent);
+    position: absolute;
+    top: -100px;
+    animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -100px; }
+    100% { top: 100vh; }
+}
+
+header h1 {
+    font-size: 8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 15px;
+    z-index: 3;
+    text-shadow: var(--glow-red);
+    position: relative;
+}
+
+header h1::before {
+    content: 'SYSTEM_ACTIVE';
+    position: absolute;
+    top: -20px;
+    left: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--neon-blue);
+    letter-spacing: 2px;
+}
+
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 100px 40px;
+}
+
+.bike-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+}
+
+.bike-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    padding: 2px;
+    clip-path: polygon(0% 0%, 90% 0%, 100% 10%, 100% 100%, 10% 100%, 0% 90%);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.bike-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, var(--neon-blue), transparent);
+    transform: translateX(-100%);
+    transition: 0.5s;
+}
+
+.bike-card:hover {
+    border-color: var(--primary-red);
+    box-shadow: var(--glow-blue);
+    transform: scale(1.02);
+}
+
+.bike-card:hover::before {
+    transform: translateX(100%);
+}
+
+.card-inner {
+    background: #0a0a0a;
+    padding: 30px;
+    clip-path: polygon(0% 0%, 90% 0%, 100% 10%, 100% 100%, 10% 100%, 0% 90%);
+}
+
+.bike-img-wrapper {
+    width: 100%;
+    height: 250px;
+    background: #111;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #222;
+}
+
+.bike-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(0.5) contrast(1.2);
+    transition: 0.5s;
+}
+
+.bike-card:hover .bike-img-wrapper img {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.1);
+}
+
+.hud-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    background: var(--primary-red);
+    padding: 2px 8px;
+    color: white;
+}
+
+.bike-name {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--neon-blue);
+    margin-bottom: 5px;
+}
+
+.bike-price {
+    font-family: var(--font-mono);
+    color: var(--primary-red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.bike-price::before {
+    content: '>>';
+    font-size: 0.8rem;
+}
+
+.bike-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    border-top: 1px solid #222;
+    padding-top: 20px;
+}
+
+.spec-box {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 10px;
+    border-left: 2px solid var(--neon-blue);
+}
+
+.label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: #fff;
+}
+
+/* Scroll Progress */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--primary-red);
+    z-index: 10000;
+    box-shadow: var(--glow-red);
+}
+
+footer {
+    padding: 100px 40px;
+    text-align: center;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+}
+
+.reveal-text {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid var(--neon-blue);
+    animation: typing 3s steps(40, end), blink .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: var(--neon-blue) }
+}
